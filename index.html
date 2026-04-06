@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kpastrology1.com | KP Astrologer & Numerologer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        
+        html { font-size: 16px; scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden; 
+            line-height: 1.6;
+        }
+        .header-font { font-family: 'Playfair Display', serif; }
+        
+        @keyframes subtleGlow {
+            0% { box-shadow: 0 0 10px rgba(79, 70, 229, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(79, 70, 229, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(79, 70, 229, 0.4); }
+        }
+        .hero-animation { animation: subtleGlow 4s infinite alternate; }
+
+        /* --- SOLAR SYSTEM ANIMATION (Mobile & PC Compatible) --- */
+        .solar-system-wrapper {
+            width: 100%; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; padding: 20px 0; background: #0a0f1e;
+        }
+        .solar-system-container {
+            width: 90vw; max-width: 450px; height: 90vw; max-height: 450px;
+            display: flex; justify-content: center; align-items: center;
+            position: relative; background: linear-gradient(180deg, #100b20, #000000);
+            border-radius: 2rem; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .sun-center {
+            position: absolute; width: 12%; height: 12%; background-color: #ffaa00;
+            border-radius: 50%; box-shadow: 0 0 15px #ffaa00, 0 0 30px #ffaa00; z-index: 10;
+        }
+        .orbit {
+            position: absolute; border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            animation: rotateOrbit linear infinite;
+        }
+        @keyframes rotateOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .planet {
+            position: absolute; width: 2.5%; aspect-ratio: 1; border-radius: 50%; 
+            top: 0; left: 50%; transform: translate(-50%, -50%); 
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.5); z-index: 5;
+        }
+        .orbit-1 { width: 20%; height: 20%; animation-duration: 5s; }
+        .orbit-2 { width: 30%; height: 30%; animation-duration: 8s; }
+        .orbit-3 { width: 40%; height: 40%; animation-duration: 11s; }
+        .orbit-4 { width: 50%; height: 50%; animation-duration: 14s; }
+        .orbit-5 { width: 60%; height: 60%; animation-duration: 18s; }
+        .orbit-6 { width: 72%; height: 72%; animation-duration: 22s; }
+        .orbit-7 { width: 84%; height: 84%; animation-duration: 26s; }
+        .orbit-8 { width: 94%; height: 94%; animation-duration: 30s; }
+        
+        .planet-moon { background-color: #cccccc; }
+        .planet-mercury { background-color: #7d7d7d; }
+        .planet-venus { background-color: #ffcc99; }
+        .planet-mars { background-color: #c04c4c; }
+        .planet-jupiter { background-color: #ff9933; width: 3.5%; }
+        .planet-saturn { background-color: #e6e6a1; width: 4%; }
+        .planet-rahu { background-color: #8c8c8c; width: 2%; }
+        .planet-ketu { background-color: #b366ff; width: 2%; }
+
+        .whatsapp-float {
+            position: fixed; width: 55px; height: 55px; bottom: 20px; right: 20px;
+            background-color: #25d366; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; z-index: 9999; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;
+        }
+        @media (min-width: 768px) { .whatsapp-float { width: 60px; height: 60px; bottom: 25px; right: 25px; } }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #1ebea5; }
+
+        .modal {
+            display: none; position: fixed; z-index: 9000; left: 0; top: 0; width: 100%; height: 100%;
+            overflow: auto; background-color: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background-color: #ffffff; margin: 2% auto; padding: 0; border-radius: 1.5rem;
+            width: 95%; max-width: 900px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        @keyframes modalFadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        #side-menu {
+            transition: transform 0.3s ease-in-out; transform: translateX(100%);
+            position: fixed; top: 0; right: 0; height: 100%; width: 280px;
+            z-index: 5000; background: white; box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+            padding: 2.5rem; display: flex; flex-direction: column;
+        }
+        #side-menu.open { transform: translateX(0); }
+        .menu-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); z-index: 4999; }
+        .brand-gradient { background: linear-gradient(to right, #fde68a, #fbbf24, #f59e0b, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .reviews-scroll::-webkit-scrollbar { width: 6px; }
+        .reviews-scroll::-webkit-scrollbar-track { background: transparent; }
+        .reviews-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 text-center">
+
+    <div id="menu-overlay" class="menu-overlay" onclick="window.toggleMenu()"></div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917015942088?text=Hello,%20I%E2%80%99m%20interested%20in%20astrology%20consultation.%20Please%20guide%20me%20further." class="whatsapp-float" target="_blank" title="Chat with Punit Verma">
+        <svg viewBox="0 0 448 512" width="30" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.7 17.8 69.4 27.2 106.2 27.2h.1c122.3 0 222-99.6 222-222 0-59.3-23-115.1-65.1-157.1zM223.9 445.2c-33.1 0-65.6-8.9-93.9-25.7l-6.7-4-69.8 18.3 18.6-68-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 54 81.2 54 130.5 0 101.8-82.7 184.6-184.5 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.5-11.3 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.6-9.3 1.9-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg>
+    </a>
+
+    <!-- Side Navigation Menu -->
+    <nav id="side-menu">
+        <div class="flex justify-between items-center mb-10 text-left">
+            <h2 class="text-2xl font-black text-indigo-900 header-font uppercase">Menu</h2>
+            <button onclick="window.toggleMenu()" class="text-indigo-900 text-4xl font-bold leading-none">&times;</button>
+        </div>
+        <div class="space-y-6 flex flex-col font-bold text-lg text-left">
+            <a href="#about" onclick="window.toggleMenu()" class="flex items-center hover:text-indigo-600 transition">
+                <span class="mr-3">👤</span> About Punit Verma
+            </a>
+            <a href="#predictions" onclick="window.toggleMenu()" class="flex items-center hover:text-indigo-600 transition">
+                <span class="mr-2 text-indigo-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"></path>
+                    </svg>
+                </span> Categories
+            </a>
+            <a href="#consult" onclick="window.toggleMenu()" class="flex items-center hover:text-indigo-600 transition">
+                <span class="mr-3 font-bold text-indigo-800 w-6 text-center text-xl">₹</span> Charges
+            </a>
+            <a href="#remedies" onclick="window.toggleMenu()" class="flex items-center hover:text-indigo-600 transition text-center text-center">
+                <span class="mr-3 text-lg">✨</span> Remedies
+            </a>
+            <a href="#feedback" onclick="window.toggleMenu()" class="flex items-center hover:text-indigo-600 transition">
+                <span class="mr-3 text-lg">⭐</span> Reviews
+            </a>
+            <a href="#why-choose" onclick="window.toggleMenu()" class="flex items-center hover:text-indigo-600 transition">
+                <span class="mr-3 text-lg text-center">🤝</span> Why Trust Us?
+            </a>
+            <a href="https://wa.me/917015942088?text=Hello,%20I%E2%80%99m%20interested%20in%20astrology%20consultation.%20Please%20guide%20me%20further." target="_blank" class="mt-8 bg-indigo-600 text-white text-center py-4 rounded-xl shadow-lg">WhatsApp Chat</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 md:h-20 flex justify-between items-center text-center text-center">
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <!-- CREATIVE PV LOGO -->
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-indigo-700 rounded-xl flex items-center justify-center shadow-lg border-2 border-white transform group-hover:rotate-6 transition duration-300">
+                    <span class="text-yellow-300 font-black text-xl md:text-2xl tracking-tighter drop-shadow-md">PV</span>
+                </div>
+                <div class="flex flex-col text-left leading-tight">
+                    <span class="text-xl md:text-2xl font-black uppercase tracking-tighter text-left">ASTROLOGY</span>
+                    <span class="text-[0.6rem] md:text-[0.7rem] font-bold text-indigo-200 uppercase whitespace-nowrap text-left text-left">BY PUNIT VERMA</span>
+                </div>
+            </a>
+            <button onclick="window.toggleMenu()" class="p-2 bg-white/10 rounded-lg shadow-inner"><svg class="w-8 h-8 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="bg-indigo-800 text-white py-12 md:py-32 hero-animation text-center border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-4 relative z-10 text-center text-center">
+                <h1 class="header-font font-extrabold mb-6 tracking-tighter flex flex-col items-center text-center">
+                    <span class="text-5xl md:text-8xl brand-gradient uppercase leading-none text-center">KP Astrology</span>
+                    <span class="text-2xl md:text-5xl text-white mt-3 opacity-90 uppercase text-center text-center">By Punit Verma</span>
+                </h1>
+                <p class="text-lg md:text-2xl font-light mb-8 max-w-4xl mx-auto opacity-90 px-4 leading-relaxed text-center text-center">
+                    Decode your destiny through the analytical precision of Advanced KP Astrology & Predictive Numerology. <br class="hidden md:block"> Professional analysis centered on 100% logic-based event timing.
+                </p>
+
+                <div id="availability-badge" class="hidden mb-10 flex flex-col items-center text-center">
+                    <div id="status-chip" class="inline-flex items-center px-6 py-2 rounded-full border shadow-lg transition-all duration-500 bg-white/10 text-white border-white/20 text-center">
+                        <span id="status-dot" class="w-3 h-3 rounded-full mr-3 animate-pulse text-center"></span>
+                        <span id="status-label" class="font-black uppercase tracking-widest text-sm text-center">Checking Status...</span>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm inline-block px-6 py-2 rounded-full mb-10 border border-white/20 text-center text-center">
+                    <p class="text-sm md:text-xl font-bold text-yellow-300 uppercase tracking-widest text-center text-center text-center">KP Astrologer & Numerologer</p>
+                </div>
+                <br>
+                <a href="#booking-section" class="inline-block bg-yellow-400 text-indigo-900 font-black py-4 px-10 md:py-5 md:px-16 rounded-full shadow-2xl transition transform hover:scale-105 text-lg md:text-xl uppercase tracking-wider text-center text-center">Analyze My Future</a>
+            </div>
+        </section>
+
+        <!-- Solar System Animation -->
+        <section class="py-12 bg-gray-900 text-white text-center overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-4xl header-font font-bold text-yellow-400 mb-4 uppercase tracking-widest text-center text-center">The Eternal Cosmic Dance</h2>
+                <div class="solar-system-wrapper text-center">
+                    <div class="solar-system-container mx-auto text-center text-center">
+                        <div class="sun-center text-center text-center"></div>
+                        <div class="orbit orbit-1"><div class="planet planet-moon"></div></div>
+                        <div class="orbit orbit-2" style="animation-duration: 8s;"><div class="planet planet-mercury"></div></div>
+                        <div class="orbit orbit-3" style="animation-duration: 12s;"><div class="planet planet-venus"></div></div>
+                        <div class="orbit orbit-4" style="animation-duration: 16s;"><div class="planet planet-mars"></div></div>
+                        <div class="orbit orbit-5" style="animation-duration: 20s;"><div class="planet planet-jupiter"></div></div>
+                        <div class="orbit orbit-6" style="animation-duration: 25s;"><div class="planet planet-saturn"></div></div>
+                        <div class="orbit orbit-7" style="animation-duration: 30s;"><div class="planet planet-rahu"></div></div>
+                        <div class="orbit orbit-8" style="animation-duration: 35s;"><div class="planet planet-ketu"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-32 bg-white text-center text-center">
+            <div class="max-w-4xl mx-auto px-4 flex flex-col items-center gap-10">
+                <div class="w-48 h-48 md:w-64 md:h-64 border-8 border-yellow-400 shadow-2xl rounded-full overflow-hidden text-center text-center">
+                    <img src="1000014482.webp" alt="Punit Verma" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400'">
+                </div>
+                <div class="text-center text-center">
+                    <h2 class="text-3xl md:text-5xl font-black text-indigo-800 mb-6 header-font uppercase tracking-tight text-center text-center text-center">About Punit Verma</h2>
+                    <div class="h-1 w-24 bg-yellow-400 mx-auto mb-8 rounded-full text-center text-center text-center"></div>
+                    <p class="text-gray-600 leading-relaxed mb-6 text-xl md:text-2xl text-center">
+                        I am Punit Verma, a professional astrologer with an MBA educational background who has been immersed in the study of astrology since 2017 and practicing professionally since 2022. Specializing in KP Astrology, Nadi Astrology, and Numerology, I combine ancient wisdom with a structured, logic-based approach. 
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-lg md:text-2xl italic text-gray-500 text-center">
+                        I prioritize accuracy, professional integrity, and analytical rigor in every chart analysis, focusing strictly on precise event timing and providing practical guidance for informed decision-making—**entirely free from fear-mongering or superstitions**.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Categories Section -->
+        <section id="predictions" class="py-16 md:py-24 bg-white text-center border-t text-center">
+            <div class="max-w-7xl mx-auto px-4 text-center text-center text-center text-center">
+                <h2 class="text-2xl md:text-4xl header-font font-bold text-indigo-800 mb-12 uppercase text-center text-center text-center text-center">Consultation Categories</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center">💍 Marriage & Love</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">💼 Job & Career</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">🏢 Business Success</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">💹 Share Market</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">⚖️ Litigation</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">🏥 Health Issues</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">🏘️ Property</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">🤱 Childbirth</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">🛂 Visa</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center">✈️ Foreign Travel</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center text-center text-center">📝 Comp. Exams</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center text-center">🏛️ Govt Job</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center text-center">📚 Education</div>
+                    <div class="p-4 md:p-6 bg-indigo-50 rounded-xl border hover:border-yellow-400 transition font-bold text-center text-center text-center text-center text-center">🗳️ Political Success</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tool Section -->
+        <section id="ai-tool" class="py-16 bg-indigo-50 text-center text-center">
+            <div class="max-w-4xl mx-auto px-4 text-center text-center text-center text-center">
+                <div class="bg-white p-8 md:p-12 rounded-[3rem] shadow-2xl border border-indigo-100 text-center text-center text-center text-center">
+                    <h2 class="text-3xl md:text-4xl font-black text-indigo-900 uppercase header-font mb-4 text-center text-center text-center text-center">AI KP Query Tool ✨</h2>
+                    <div class="space-y-4 text-center text-center text-center text-center">
+                        <textarea id="kp-query-input" rows="2" class="w-full p-4 bg-gray-50 border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 placeholder-gray-400 text-center text-center text-center" placeholder="e.g. When will I get a promotion?"></textarea>
+                        <button id="kp-query-button" onclick="window.handleAiKpTool()" class="w-full bg-indigo-900 text-yellow-400 font-black py-4 rounded-2xl uppercase shadow-xl hover:bg-black transition transform hover:scale-[1.01] tracking-widest text-center text-center text-center">
+                            Analyze Event
+                        </button>
+                        <div id="kp-tool-loading" class="hidden text-indigo-700 font-black animate-bounce mt-4 text-center text-center text-center text-center">Decoding Stellar Formulas...</div>
+                        <div id="kp-tool-result" class="hidden mt-6 p-6 bg-indigo-900 text-white rounded-2xl text-left border-l-8 border-yellow-400 text-center text-center text-center">
+                            <h4 class="font-black text-yellow-400 uppercase mb-4 tracking-wider text-center text-center text-center text-center">Detailed KP Astrology Report:</h4>
+                            <div id="kp-tool-text" class="text-sm md:text-base leading-relaxed space-y-4 text-left text-left text-left text-left text-left"></div>
+                        </div>
+                        <div id="kp-tool-error" class="hidden mt-4 p-4 bg-red-100 text-red-700 rounded-xl font-bold text-center text-center text-center text-center text-center">Unable to fetch planetary guidance. Please try again.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charges CTA Section -->
+        <section id="consult" class="py-16 md:py-24 bg-indigo-950 text-white text-center text-center text-center text-center">
+            <div class="max-w-5xl mx-auto px-4 flex flex-col items-center text-center text-center text-center text-center">
+                <h2 class="text-2xl md:text-5xl header-font font-bold text-yellow-400 mb-10 uppercase tracking-tighter text-center text-center text-center text-center">Consultancy Charges</h2>
+                <div onclick="window.openPricing()" class="cursor-pointer inline-flex flex-col items-center justify-center bg-white/5 border border-white/20 backdrop-blur-sm rounded-[2.5rem] p-10 md:p-14 shadow-2xl group transition hover:bg-white/10 w-full max-w-2xl mx-auto text-center text-center text-center text-center">
+                    <button class="text-xl md:text-3xl font-black uppercase text-yellow-400 pointer-events-none group-hover:text-yellow-300 transition tracking-wide text-center text-center text-center text-center">
+                        View Detailed Consultancy Charges
+                    </button>
+                    <div class="mt-6 flex items-center justify-center gap-2 px-6 py-2 rounded-full bg-yellow-400/10 border border-yellow-400/20 text-center text-center text-center text-center text-center">
+                        <span class="text-xs md:text-sm text-yellow-400 font-black uppercase tracking-widest animate-pulse text-center text-center text-center text-center">Click to view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOK APPOINTMENT SECTION -->
+        <section id="booking-section" class="py-20 bg-white text-center text-center text-center text-center">
+            <div class="max-w-3xl mx-auto px-4 text-center text-center text-center text-center">
+                <div class="bg-indigo-50 p-8 md:p-12 rounded-[3rem] shadow-2xl border border-indigo-100 text-center text-center text-center text-center">
+                    <div class="text-center mb-10 text-center text-center text-center text-center">
+                        <h2 class="text-3xl md:text-4xl font-black text-indigo-900 uppercase header-font mb-2 text-center text-center text-center text-center">Book Consultation</h2>
+                        <p class="text-gray-600 font-bold text-center text-center text-center text-center">Provide birth details accurately.</p>
+                    </div>
+                    
+                    <form id="appointment-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center text-center text-center text-center text-center text-center">
+                            <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                                <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left">Full Name</label>
+                                <input type="text" id="apt-name" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 text-left text-left text-left text-left" placeholder="John Doe" required>
+                            </div>
+                            <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                                <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left">Mobile No.</label>
+                                <input type="tel" id="apt-mobile" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 text-left text-left text-left text-left" placeholder="+91 0000000000" required>
+                            </div>
+                            <!-- DOB FIELD (HYBRID) -->
+                            <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                                <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left text-left">Date of Birth</label>
+                                <input type="text" id="apt-dob" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" placeholder="DD-MM-YYYY (Click or Type)" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 text-left text-left text-left" required>
+                            </div>
+                            <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                                <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left">Time of Birth</label>
+                                <input type="time" id="apt-tob" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 text-left text-left text-left" required>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                            <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left">Place of Birth</label>
+                            <input type="text" id="apt-place" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 text-left text-left text-left" placeholder="City, State, Country" required>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center text-center text-center text-center text-center text-center">
+                            <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                                <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left text-left">Service Package</label>
+                                <select id="apt-package" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 appearance-none text-left text-left text-left" required>
+                                    <option value="" disabled selected>Select Package</option>
+                                    <option value="1 Question">1 Question Prediction</option>
+                                    <option value="30 Mins Call">30 Mins Call Session (₹2,000)</option>
+                                    <option value="5 Year">5 Year + Multiple Event Analysis</option>
+                                    <option value="10 Year">10 Year Life Blueprint</option>
+                                    <option value="Gemstone Consultation (₹1,000)">Gemstone Consultation (₹1,000)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1 text-left text-left text-left text-left text-left text-left">
+                                <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left">Consultation Category</label>
+                                <select id="apt-category" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 appearance-none text-left text-left text-left text-left" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="Marriage & Love">Marriage & Love</option>
+                                    <option value="Job & Career">Job & Career</option>
+                                    <option value="Business Success">Business Success</option>
+                                    <option value="Share Market">Share Market</option>
+                                    <option value="Litigation">Litigation</option>
+                                    <option value="Health Issues">Health Issues</option>
+                                    <option value="Property">Property</option>
+                                    <option value="Childbirth">Childbirth</option>
+                                    <option value="Visa">Visa</option>
+                                    <option value="Foreign Travel">Foreign Travel</option>
+                                    <option value="Comp. Exams">Comp. Exams</option>
+                                    <option value="Govt Job">Govt Job</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Political Success">Political Success</option>
+                                    <option value="Multiple Event Analysis">Multiple Event Analysis</option>
+                                    <option value="Gemstone Recommendation">Gemstone Recommendation</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1 text-left text-left text-left text-left text-left">
+                            <label class="text-xs font-black uppercase text-indigo-800 ml-1 text-left text-left text-left">Preferred Slot</label>
+                            <input type="text" id="apt-slot" onfocus="(this.type='datetime-local')" onblur="if(!this.value)this.type='text'" placeholder="Choose Date & Time Slot" class="w-full p-4 bg-white border border-indigo-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 text-left text-left text-left" required>
+                        </div>
+
+                        <button type="submit" class="w-full bg-indigo-900 text-yellow-400 font-black py-5 rounded-2xl uppercase shadow-xl hover:bg-black transition transform hover:scale-[1.02] tracking-widest text-center text-center text-center text-center">
+                            Confirm Appointment on WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Trust Us Section -->
+        <section id="why-choose" class="py-16 md:py-24 bg-white text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="max-w-7xl mx-auto px-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <h2 class="text-3xl md:text-5xl font-bold text-indigo-800 mb-12 header-font uppercase tracking-tight text-center text-center text-center text-center text-center">Why Trust Us?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-center text-center text-center text-center text-center text-center text-center">
+                    <div class="bg-indigo-50 p-8 rounded-3xl shadow-xl border-t-8 border-yellow-400 text-center flex flex-col items-center text-center text-center text-center text-center text-center">
+                        <div class="bg-yellow-400/20 p-4 rounded-full mb-6 text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                            <svg class="w-8 h-8 text-indigo-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 mb-4 uppercase text-center text-center text-center text-center">100% Logic-Based</h3>
+                        <p class="text-gray-600 text-center text-center text-center text-center text-center">Every prediction is backed by calculated planetary subdivisions and stellar logic.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-8 rounded-3xl shadow-xl border-t-8 border-indigo-600 text-center flex flex-col items-center text-center text-center text-center text-center text-center">
+                        <div class="bg-indigo-600/10 p-4 rounded-full mb-6 text-center text-center text-center text-center text-center text-center text-center text-center">
+                            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 mb-4 uppercase text-center text-center text-center text-center text-center">No Superstition</h3>
+                        <p class="text-gray-600 text-center text-center text-center text-center text-center">Realistic facts provided without unrealistic fear or promises.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-8 rounded-3xl shadow-xl border-t-8 border-yellow-400 text-center flex flex-col items-center text-center text-center text-center text-center text-center">
+                        <div class="bg-yellow-400/20 p-4 rounded-full mb-6 text-center text-center text-center text-center text-center text-center text-center text-center">
+                            <svg class="w-8 h-8 text-indigo-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 mb-4 uppercase text-center text-center text-center text-center text-center">Precision Timing</h3>
+                        <p class="text-gray-600 text-center text-center text-center text-center text-center">Advanced KP timing window for event fulfillment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remedies Section -->
+        <section id="remedies" class="py-16 md:py-24 bg-indigo-50 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="max-w-7xl mx-auto px-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <h2 class="text-2xl md:text-4xl header-font font-bold text-indigo-950 mb-10 uppercase text-center text-center text-center text-center text-center">Simple & Effective Remedies</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                        <div class="text-6xl mb-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">💎</div>
+                        <h3 class="text-xl font-black mb-2 text-indigo-900 uppercase text-center text-center text-center text-center text-center text-center">Gemstones</h3>
+                        <p class="text-gray-600 text-sm md:text-base text-center text-center text-center text-center text-center text-center">Strategic gemstone selection based on stellar sub-lord logic to harmonize your planetary vibrations for event fulfillment.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-lg text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                        <div class="text-6xl mb-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">🕉️</div>
+                        <h3 class="text-xl font-black mb-2 text-indigo-900 uppercase text-center text-center text-center text-center text-center text-center">Mantras</h3>
+                        <p class="text-gray-600 text-center text-center text-center text-center text-center text-center text-center text-center">Powerful sounds to align your energy frequencies.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-lg text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                        <div class="text-6xl mb-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">🤝</div>
+                        <h3 class="text-xl font-black mb-2 text-indigo-900 uppercase uppercase text-center text-center text-center text-center text-center text-center">Donation</h3>
+                        <p class="text-gray-600 text-sm md:text-base text-center text-center text-center text-center text-center text-center">Acts of charity to pacify malefic effects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Refund Assurance Section -->
+        <section id="refund" class="py-16 md:py-24 bg-indigo-50 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="max-w-4xl mx-auto px-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <div class="relative p-10 bg-white rounded-[3rem] border border-indigo-100 shadow-2xl flex flex-col items-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                    <div class="bg-yellow-400 p-4 rounded-full shadow-lg mb-6 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                        <svg class="w-8 h-8 text-indigo-900 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl md:text-4xl font-black text-indigo-900 uppercase header-font text-center text-center text-center text-center">Refund Assurance</h3>
+                    <p class="text-gray-600 mt-4 text-lg md:text-xl text-center text-center text-center text-center text-center">
+                        Confidence in Logic: If a prediction for a specific life event fails 100%, a <strong>refund option</strong> is available. We believe in accountability.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback / Reviews Section -->
+        <section id="feedback" class="py-16 md:py-24 bg-white text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="max-w-7xl mx-auto px-4 text-center text-center text-center text-center text-center">
+                <h2 class="text-3xl md:text-5xl font-black text-indigo-900 uppercase header-font mb-10 text-center text-center text-center text-center text-center">Client Testimonials</h2>
+                
+                <div class="relative mb-12 max-w-5xl mx-auto text-center text-center text-center text-center text-center text-center text-center text-center">
+                    <div id="approved-reviews-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-h-[500px] overflow-y-auto reviews-scroll p-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center"></div>
+                </div>
+
+                <div class="bg-indigo-50 p-6 md:p-12 rounded-[2.5rem] shadow-2xl text-gray-800 max-w-4xl mx-auto border-t-8 border-indigo-600 text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                    <h3 class="text-xl md:text-3xl font-black text-indigo-900 uppercase header-font mb-8 text-center text-center text-center">Write a Review</h3>
+                    <div id="review-success-msg" class="hidden mb-6 p-4 rounded-xl bg-green-100 text-green-800 font-bold border border-green-200 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                        ✨ Your review has been submitted successfully! It will be live after approval.
+                    </div>
+                    <form id="review-form" class="space-y-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center" onsubmit="return false;">
+                        <input type="text" id="rev-name" placeholder="Full Name" class="w-full p-4 bg-white border border-indigo-100 rounded-xl outline-none text-center text-center text-center text-center text-center text-center text-center text-center text-center" required>
+                        <input type="tel" id="rev-mobile" placeholder="Mobile Number" class="w-full p-4 bg-white border border-indigo-100 rounded-xl outline-none text-center text-center text-center text-center text-center text-center text-center text-center text-center" required>
+                        <textarea id="rev-message" rows="3" placeholder="Share your experience..." class="w-full p-4 bg-white border border-indigo-100 rounded-xl outline-none text-center text-center text-center text-center text-center text-center text-center text-center text-center" required></textarea>
+                        <button type="button" id="manual-submit-btn" onclick="window.submitReviewManual()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl uppercase shadow-xl hover:bg-indigo-700 transition text-center text-center text-center text-center text-center text-center text-center text-center text-center">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hidden Admin Area -->
+        <section id="admin-area" class="hidden py-16 bg-slate-900 text-white text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="max-w-6xl mx-auto px-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <h2 class="text-2xl font-bold text-yellow-400 mb-8 uppercase text-center text-center text-center text-center">Admin Panel</h2>
+                <div id="pending-reviews-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-gray-800 text-white py-16 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+        <div class="max-w-7xl mx-auto px-4 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <p class="text-gray-400 text-sm text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">© 2026 KP Astrologer Punit Verma. All Rights Reserved.</p>
+            <p class="text-[0.6rem] text-yellow-400/80 mt-2 tracking-widest uppercase text-center text-center text-center text-center text-center text-center text-center text-center text-center">kpastrology1.com</p>
+            <div class="mt-8 flex justify-center items-center gap-2 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <input type="password" id="admin-pass-input" placeholder="Pass" class="bg-gray-700 text-white px-3 py-2 rounded-lg text-xs outline-none border-none text-center text-center text-center text-center text-center text-center text-center text-center">
+                <button onclick="window.checkAdminAccess()" class="bg-gray-600 px-4 py-2 rounded-lg text-xs font-bold hover:text-yellow-400 transition text-center text-center text-center text-center text-center text-center text-center text-center">Login</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRICING MODAL -->
+    <div id="pricingModal" class="modal">
+        <div class="modal-content relative text-gray-800 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="bg-indigo-900 p-8 text-white flex justify-between items-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <h3 class="text-xl md:text-3xl font-black uppercase header-font text-center w-full text-center text-center text-center text-center text-center text-center text-center text-center text-center">Consultation Charges</h3>
+                <button onclick="window.closePricing()" class="text-4xl hover:text-yellow-400 leading-none text-right text-center text-center text-center text-center text-center text-center text-center text-center">&times;</button>
+            </div>
+            <!-- HARDCODED PRICING CONTENT -->
+            <div id="modal-prices-body" class="p-6 md:p-10 space-y-10 max-h-[80vh] overflow-y-auto no-scrollbar text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                
+                <div class="bg-indigo-50/50 p-6 rounded-3xl border border-indigo-100 text-center">
+                    <h4 class="text-2xl font-black text-indigo-900 uppercase text-center text-center text-center">Gemstone Consultation – ₹1,000</h4>
+                </div>
+                
+                <div class="bg-indigo-50/50 p-6 rounded-3xl border border-indigo-100 text-left">
+                    <h4 class="text-2xl font-black text-indigo-900 uppercase text-left text-left">1 Question Prediction – ₹1,000</h4>
+                    <p class="text-gray-600 mt-2 mb-4 font-bold text-left">Get clarity on one specific life event.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm border-t border-indigo-200 pt-6">
+                        <div class="text-left text-left"><p class="font-black text-indigo-800 uppercase mb-2">You May Ask About:</p><ul class="space-y-1 text-gray-700"><li>• Marriage</li><li>• Health</li><li>• Visa</li><li>• Childbirth</li><li>• Job Confirmation</li></ul></div>
+                        <div class="text-left text-left"><p class="font-black text-indigo-800 uppercase mb-2">What You Receive:</p><ul class="space-y-1 text-gray-700 text-left text-left text-left text-left text-left text-left"><li>• Clear outcome indication</li><li>• Precise timing window</li><li>• Focused explanation</li></ul></div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 p-6 rounded-3xl border-2 border-yellow-400 text-left shadow-xl transform scale-[1.02] text-left">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-2xl font-black text-indigo-900 uppercase text-left">🔮 30 Mins Call Session – ₹2,000</h4>
+                        <span class="bg-yellow-400 text-indigo-900 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter shadow-sm animate-pulse text-center text-center text-center text-center text-center text-center text-center text-center">Recommended</span>
+                    </div>
+                    <p class="text-indigo-800 mt-1 mb-4 font-black">Interactive Question-Based Personal Call Session.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm border-t border-yellow-200 pt-6">
+                        <ul class="space-y-1 text-gray-800 font-bold">
+                            <li>✔️ 30 Minutes One-to-One Call</li>
+                            <li>✔️ Question-Based Interactive Session</li>
+                            <li>✔️ You Ask – We Answer (Direct Responses)</li>
+                            <li>✔️ Multiple Important Questions Covered</li>
+                        </ul>
+                        <ul class="space-y-1 text-gray-800 font-bold">
+                            <li>✔️ Practical & Logical Guidance</li>
+                            <li>✔️ Focused on Clarity, Decisions & Outcomes</li>
+                            <li>✔️ Professional Predictive Analysis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-950 text-white p-6 rounded-3xl border-b-8 border-yellow-400 text-left">
+                    <h4 class="text-2xl font-black text-yellow-400 uppercase text-left">5 Year Prediction + Multiple Event Analysis – ₹3,500</h4>
+                    <p class="text-indigo-200 mt-2 mb-4 font-bold text-left text-left">Comprehensive mid-term roadmap covering multiple life areas.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm border-t border-white/20 pt-6">
+                        <div class="text-left"><p class="font-black text-yellow-500 uppercase mb-2">Major Events Covered:</p>
+                            <ul class="space-y-1 text-white/80 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><li>• Career Peaks & Job Stability</li><li>• Relationship Harmony</li><li>• Financial Trends & Peaks</li><li>• Real Estate Opportunities</li><li>• Health cycles & Education progress</li></ul>
+                        </div>
+                        <div class="text-left text-left"><p class="font-black text-yellow-500 uppercase mb-2">What You Receive:</p>
+                            <ul class="space-y-1 text-white/80 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><li>• Multi-Event Analysis logic</li><li>• 5-year predictive cycle</li><li><li>• Logic-based timing for 5+ events</li><li>• Caution windows</li></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-950 text-white p-6 rounded-3xl border-b-8 border-indigo-600 relative overflow-hidden text-left">
+                    <div class="absolute top-0 right-0 bg-indigo-600 px-4 py-1 text-[10px] font-black uppercase text-center">Elite</div>
+                    <h4 class="text-2xl font-black text-white uppercase mb-2 text-left">10 Year Full Life Blueprint – ₹5,000</h4>
+                    <p class="text-indigo-200 mb-4 font-bold text-left text-left text-left text-left text-left text-left">Complete decadal analysis across all areas.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm border-t border-white/20 pt-6">
+                        <div class="text-left"><p class="font-black text-indigo-400 uppercase mb-2">Events & Milestones:</p>
+                            <ul class="space-y-1 text-white/80 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><li>• Wealth Accumulation peak</li><li>• Professional Growth Peak</li><li>• Retirement roadmap</li><li>• Foreign settlement logic</li><li>• Milestones across all areas</li></ul>
+                        </div>
+                        <div class="text-left text-left"><p class="font-black text-indigo-400 uppercase mb-2">Detailed Analysis:</p>
+                            <ul class="space-y-1 text-white/80 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><li>• Full Kundali study</li><li>• Detailed 10-year major phases</li><li><li>• Multiple area life mapping</li><li>• Transformation overview</li></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="p-6 bg-gray-50 border-t text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                <button onclick="window.closePricing()" class="bg-indigo-600 text-white font-black py-4 px-12 rounded-xl uppercase shadow-xl text-center text-center text-center text-center text-center">Close Charges Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI SCRIPTS (Standard scope first for immediate availability) -->
+    <script>
+        window.toggleMenu = function() {
+            const m = document.getElementById('side-menu'), o = document.getElementById('menu-overlay');
+            if (m && o) {
+                m.classList.toggle('open');
+                o.style.display = m.classList.contains('open') ? 'block' : 'none';
+            }
+        };
+        window.openPricing = function() {
+            document.getElementById('pricingModal').style.display = "block";
+            document.body.style.overflow = 'hidden';
+        };
+        window.closePricing = function() {
+            document.getElementById('pricingModal').style.display = "none";
+            document.body.style.overflow = 'auto';
+        };
+    </script>
+
+    <!-- FIREBASE & AI MODULE SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db, auth, appId;
+        try {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        } catch (err) { console.error("Firebase config error"); }
+
+        // --- GEMINI API CALL WITH EXPONENTIAL BACKOFF ---
+        const fetchWithRetry = async (url, options, retries = 5) => {
+            let delay = 1000;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2; continue;
+                    }
+                    throw new Error(`API failed: ${response.status}`);
+                } catch (e) {
+                    if (i === retries - 1) throw e;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        };
+
+        window.handleAiKpTool = async function() {
+            const input = document.getElementById('kp-query-input'), btn = document.getElementById('kp-query-button'), loading = document.getElementById('kp-tool-loading'), resultDiv = document.getElementById('kp-tool-result'), resultText = document.getElementById('kp-tool-text'), errorDiv = document.getElementById('kp-tool-error');
+            const query = input.value.trim(); if (!query) return;
+            loading.classList.remove('hidden'); resultDiv.classList.add('hidden'); errorDiv.classList.add('hidden'); btn.disabled = true;
+            const apiKey = ""; const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+            
+            const sysPrompt = `You are an elite KP Astrologer. When a user asks about Job, Business, Marriage, Finance, Property, Travel, Love, Visa, Education, Litigation, Health, Share Market, or Govt Job, provide a simple and short analysis strictly in English. 1. List the House Grouping (Primary + Supporting). 2. Explain logic per KP rules (Planet=Source, Star Lord=Promise, Sub Lord=Decision). Bullet points only. Be fast.`;
+
+            try {
+                const response = await fetchWithRetry(`${apiUrl}?key=${apiKey}`, { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify({ contents: [{ parts: [{ text: query }] }], systemInstruction: { parts: [{ text: sysPrompt }] } }) 
+                });
+                const data = await response.json(); const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) { 
+                    resultText.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>').replace(/^- (.*)/gm, '<li>$1</li>'); 
+                    resultDiv.classList.remove('hidden'); 
+                } else { throw new Error(); }
+            } catch (e) { errorDiv.classList.remove('hidden'); } finally { loading.classList.add('hidden'); btn.disabled = false; }
+        };
+
+        window.checkAdminAccess = function() {
+            if (document.getElementById('admin-pass-input').value === "punit123") {
+                const area = document.getElementById('admin-area');
+                area.classList.remove('hidden'); area.classList.add('block'); area.scrollIntoView();
+            }
+        };
+
+        window.submitReviewManual = async function() {
+            const name = document.getElementById('rev-name').value, mob = document.getElementById('rev-mobile').value, msg = document.getElementById('rev-message').value, successBox = document.getElementById('review-success-msg'), submitBtn = document.getElementById('manual-submit-btn');
+            if(!name || !mob || !msg) return;
+            submitBtn.disabled = true;
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'reviews'), { name, mobile: mob, message: msg, status: 'pending', at: serverTimestamp() });
+                successBox.classList.remove('hidden'); document.getElementById('review-form').reset(); setTimeout(() => successBox.classList.add('hidden'), 6000);
+            } catch(e) {} finally { submitBtn.disabled = false; }
+        };
+
+        window.approveReview = async (id) => { try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', id), { status: 'approved' }); } catch(e){} };
+        window.deleteReview = async (id) => { try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', id)); } catch(e){} };
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            const startAuth = async () => {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else { await signInAnonymously(auth); }
+            };
+            startAuth();
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'availability', 'status'), (s) => {
+                        const badge = document.getElementById('availability-badge');
+                        if (s.exists() && badge) {
+                            badge.classList.remove('hidden');
+                            const d = s.data(), chip = document.getElementById('status-chip'), lbl = document.getElementById('status-label');
+                            if (d.available) { chip.className = "inline-flex items-center px-6 py-2 rounded-full border shadow-lg bg-green-500/10 text-green-400 border-green-500/30 text-center"; lbl.innerText = "Available"; }
+                            else { chip.className = "inline-flex items-center px-6 py-2 rounded-full border shadow-lg bg-red-500/10 text-red-400 border-red-500/30 text-center"; lbl.innerText = "Full"; }
+                        }
+                    });
+                    onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'reviews'), (snap) => {
+                        const container = document.getElementById('approved-reviews-container'), admin = document.getElementById('pending-reviews-container');
+                        if (container) container.innerHTML = ''; if (admin) admin.innerHTML = '';
+                        const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+                        arr.sort((a, b) => (b.at?.seconds || 0) - (a.at?.seconds || 0));
+                        arr.forEach(data => {
+                            if (data.status === 'approved' && container) container.innerHTML += `<div class="bg-white p-8 rounded-3xl shadow-xl border-l-8 border-yellow-400 text-left relative h-full flex flex-col justify-between"><div><div class="text-yellow-400 text-xl mb-2">★★★★★</div><p class="text-gray-700 italic mb-4">"${data.message}"</p></div><p class="font-bold text-indigo-900 uppercase">— ${data.name}</p></div>`;
+                            if (admin) admin.innerHTML += `<div class="bg-slate-800 p-6 rounded-2xl border border-yellow-400 text-white text-center"><p class="font-bold">${data.name}</p><p class="text-sm my-2 italic">"${data.message}"</p><div class="flex gap-4 justify-center"><button onclick="window.approveReview('${data.id}')" class="bg-green-600 px-4 py-1 rounded text-white text-xs">Approve</button><button onclick="window.deleteReview('${data.id}')" class="bg-red-600 px-4 py-1 rounded text-white text-xs">Delete</button></div></div>`;
+                        });
+                    });
+                }
+            });
+            document.getElementById('appointment-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = `*New Booking*\n\nName: ${document.getElementById('apt-name').value}\nMobile: ${document.getElementById('apt-mobile').value}\nDOB: ${document.getElementById('apt-dob').value} @ ${document.getElementById('apt-tob').value}\nPlace: ${document.getElementById('apt-place').value}\nPackage: ${document.getElementById('apt-package').value}\nService: ${document.getElementById('apt-category').value}\nSlot: ${document.getElementById('apt-slot').value}`;
+                window.open(`https://wa.me/917015942088?text=${encodeURIComponent(text)}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
